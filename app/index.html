@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop · Docker: de local a AWS</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- config.js lo genera el contenedor al iniciar (docker/40-app-config.sh) -->
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="pill">Workshop · Docker: de local a AWS</span>
+      <h1>¡Hola desde un <span class="grad">contenedor</span>!</h1>
+      <p class="lead">Esta misma imagen se ejecuta en tu computador, en Amazon EC2 y en Amazon ECS con AWS Fargate.</p>
+    </header>
+
+    <section class="card env">
+      <span class="label">Se está ejecutando en</span>
+      <strong id="entorno" class="env-name">—</strong>
+      <ol class="journey" aria-label="Recorrido del workshop">
+        <li data-step="local"><span class="dot">1</span>Local</li>
+        <li data-step="ec2"><span class="dot">2</span>Amazon EC2</li>
+        <li data-step="ecs"><span class="dot">3</span>ECS + Fargate</li>
+      </ol>
+    </section>
+
+    <section class="grid">
+      <div class="card stat">
+        <span class="k">Contenedor (hostname)</span>
+        <span id="hostname" class="v mono">—</span>
+      </div>
+      <div class="card stat">
+        <span class="k">Versión de la imagen</span>
+        <span id="version" class="v mono">—</span>
+      </div>
+      <div class="card stat">
+        <span class="k">Contenedor iniciado</span>
+        <span id="iniciado" class="v">—</span>
+      </div>
+    </section>
+
+    <section class="card cta">
+      <p>¿Llegaste hasta aquí?</p>
+      <button id="logro" type="button">¡Lo logré!</button>
+      <span id="contador" class="muted"></span>
+    </section>
+
+    <footer>HTML + CSS + JS servidos por Nginx dentro de un contenedor Docker</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

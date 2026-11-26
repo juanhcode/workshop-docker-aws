@@ -1,0 +1,4 @@
+# Los scripts de shell deben conservar saltos de línea LF también en Windows,
+# de lo contrario fallan dentro del contenedor Linux.
+*.sh text eol=lf
+Dockerfile text eol=lf
