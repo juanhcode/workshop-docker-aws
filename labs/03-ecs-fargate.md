@@ -53,13 +53,22 @@ aws iam attach-role-policy --role-name ecsTaskExecutionRole \
   --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
 ```
 
+Crea también el rol vinculado al servicio de ECS. En una cuenta que nunca ha usado ECS no existe, y sin él falla `create-service`:
+
+```bash
+aws iam create-service-linked-role --aws-service-name ecs.amazonaws.com \
+  2>/dev/null || echo "El rol de servicio de ECS ya existe"
+```
+
 > **AWS Academy (Learner Lab):** normalmente no permite crear roles. Usa un rol que ya exista (por ejemplo `LabRole`) y pon ese nombre en `executionRoleArn` en el Paso 6.
 
 **0.3 Security Group de la tarea (TCP/80)**
 
+El nombre del grupo no puede empezar por `sg-`: AWS reserva ese prefijo para los IDs.
+
 ```bash
 SG_ID=$(aws ec2 create-security-group --region us-east-1 \
-  --group-name sg-mi-app-ecs --description "HTTP para la app en ECS" \
+  --group-name mi-app-ecs-sg --description "HTTP para la app en ECS" \
   --vpc-id $VPC_ID --query GroupId --output text)
 
 aws ec2 authorize-security-group-ingress --region us-east-1 \
@@ -70,7 +79,7 @@ Si CloudShell se reinició y el grupo ya existe, recupera su ID:
 
 ```bash
 SG_ID=$(aws ec2 describe-security-groups --region us-east-1 \
-  --filters Name=group-name,Values=sg-mi-app-ecs \
+  --filters Name=group-name,Values=mi-app-ecs-sg \
   --query "SecurityGroups[0].GroupId" --output text)
 ```
 
@@ -182,10 +191,14 @@ aws ecs update-service --cluster mi-cluster-docker --service mi-app-service \
   --desired-count 0 --region us-east-1
 aws ecs delete-service --cluster mi-cluster-docker --service mi-app-service \
   --force --region us-east-1
+
+# Esperar a que el servicio y su tarea terminen (1-2 minutos)
+aws ecs wait services-inactive --cluster mi-cluster-docker \
+  --services mi-app-service --region us-east-1
+
 aws ecs delete-cluster --cluster mi-cluster-docker --region us-east-1
 aws ecr delete-repository --repository-name mi-app --force --region us-east-1
-# Espera 1-2 minutos a que la tarea se detenga y luego:
 aws ec2 delete-security-group --group-id $SG_ID --region us-east-1
 ```
 
-Si el cluster no se elimina porque aún tiene tareas, espera un minuto y repite.
+Si `delete-security-group` responde `DependencyViolation`, la interfaz de red de la tarea aún se está liberando: espera un minuto y repite.

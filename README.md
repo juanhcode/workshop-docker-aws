@@ -45,6 +45,14 @@ docker run -d --name mi-app -p 8080:80 -e ENTORNO=Local juanhoyos/workshop-docke
 
 Imagen en Docker Hub: [juanhoyos/workshop-docker-aws](https://hub.docker.com/r/juanhoyos/workshop-docker-aws)
 
+## Probado en los tres entornos
+
+Los tres labs se ejecutaron de punta a punta siguiendo este tutorial. Las capturas son reales:
+
+| Lab 1 · Local | Lab 2 · Amazon EC2 | Lab 3 · ECS + Fargate |
+|---|---|---|
+| ![Local](docs/app-local.png) | ![EC2](docs/app-ec2.png) | ![ECS Fargate](docs/app-ecs-fargate.png) |
+
 ## Arquitecturas
 
 | Lab 1 · Local | Lab 2 · EC2 | Lab 3 · ECS Fargate |
