@@ -45,14 +45,18 @@ docker rm -f mi-nginx            # eliminar (libera el puerto 8080)
 ```powershell
 # 1. Descargar el código (o en GitHub: Code > Download ZIP y descomprimir)
 git clone https://github.com/juanhcode/workshop-docker-aws.git
-cd workshop-docker-aws
+cd workshop-docker-aws      # si bajaste el ZIP: cd workshop-docker-aws-main
+ls                          # debe aparecer el archivo Dockerfile
 
-# 2. Construir la imagen a partir del Dockerfile
+# 2. Construir la imagen a partir del Dockerfile (¡incluye el punto final!)
 docker build -t workshop-docker-aws:1.0 .
+docker images               # verifica que aparezca workshop-docker-aws con TAG 1.0
 
 # 3. Ejecutar la app
 docker run -d --name mi-app -p 8080:80 -e ENTORNO=Local workshop-docker-aws:1.0
 ```
+
+> **¿Error `Unable to find image 'workshop-docker-aws:1.0' locally` / `pull access denied`?** Significa que la imagen no se construyó: el `docker build` falló (casi siempre porque no estabas en la carpeta que contiene el `Dockerfile`, por ejemplo `workshop-docker-aws-main` si descargaste el ZIP, o porque faltó el `.` al final). Entra a la carpeta correcta, repite el paso 2, revisa que termine sin errores y que `docker images` muestre la imagen; luego vuelve a ejecutar el paso 3.
 
 Abre **http://localhost:8080**. La página debe decir **Local** y mostrar el ID del contenedor (compáralo con `docker ps`).
 
